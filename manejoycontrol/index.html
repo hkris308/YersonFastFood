@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pedidos - YersonFastFood</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f9; 
+            background-image: url('fondo.jpg'); 
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0; 
+            padding: 20px; 
+            color: #333; 
+        }
+
+        .container { 
+            max-width: 500px; 
+            margin: 0 auto; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            width: 220px; 
+            height: 220px;
+            object-fit: contain;
+            background-color: #fafafa; 
+            border-radius: 50%;
+            border: 1px solid #ddd; 
+            margin-bottom: 10px;
+        }
+
+        h1 { 
+            text-align: center; 
+            color: #333; 
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .grid { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
+
+        .card { 
+            border: 1px solid #e0e0e0; 
+            border-radius: 5px; 
+            padding: 15px; 
+            background-color: #fff; 
+        }
+
+        .card h2 { 
+            font-size: 1.1rem; 
+            color: #444; 
+            border-bottom: 2px solid #333; 
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        input, select, button { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 8px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #333;
+        }
+
+        button { 
+            background-color: #e0e0e0; 
+            color: #333; 
+            border: none;
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+
+        button:hover { 
+            background-color: #d0d0d0; 
+        }
+
+        button.danger { 
+            background-color: #e74c3c; 
+            color: white;
+        }
+
+        button.danger:hover { 
+            background-color: #c0392b; 
+        }
+
+        ul { list-style-type: none; padding: 0; margin: 0; }
+        
+        li { 
+            background: #fdfdfd; 
+            margin: 8px 0; 
+            padding: 10px; 
+            border: 1px solid #eee;
+            border-left: 4px solid #666; 
+            border-radius: 3px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="LogoFastfood.png" alt="Logo" class="logo">
+            <h1>Sistema de Comandas</h1>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>Menú</h2>
+                <input type="text" id="categoriaInput" placeholder="Nueva Categoría">
+                <button onclick="agregarCategoria()">Agregar Categoría</button>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 15px 0;">
+                <input type="text" id="productoInput" placeholder="Nombre del Platillo">
+                <select id="categoriaSelect">
+                    <option value="">Selecciona una Categoría...</option>
+                </select>
+                <button onclick="agregarProducto()">Agregar Producto</button>
+            </div>
+
+            <div class="card">
+                <h2>Órdenes</h2>
+                <select id="productoSelect">
+                    <option value="">Selecciona un Platillo...</option>
+                </select>
+                <input type="text" id="clienteInput" placeholder="Nombre del Cliente">
+                <button onclick="encolarPedido()">Tomar Pedido</button>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 15px 0;">
+                <button class="danger" onclick="despacharPedido()">Despachar Primer Pedido</button>
+                <ul id="listaFila"></ul>
+            </div>
+
+            <div class="card">
+                <h2>Despachos</h2>
+                <ul id="listaPila"></ul>
+            </div>
+
+            <div class="card">
+                <h2>Respaldo de datos</h2>
+                <button onclick="exportarComoTexto()">Exportar Datos a TXT</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="actividad.js"></script>
+</body>
+</html>
